@@ -1,0 +1,33 @@
+{
+  "country": "Ghana",
+  "region": "Sub-Saharan Africa",
+  "currency": "GHS",
+  "language": "English",
+  "wage_floor_monthly_usd": 60,
+  "wage_floor_label": "GHS 800/month (approx $60 USD)",
+  "internet_penetration_pct": 53,
+  "mobile_penetration_pct": 128,
+  "youth_unemployment_pct": 13.4,
+  "informal_economy_pct": 80,
+  "top_growth_sectors": [
+    "Mobile Technology & Repair",
+    "Agriculture & Agribusiness",
+    "Construction & Trades",
+    "Retail & Informal Trade",
+    "Financial Services (Mobile Money)"
+  ],
+  "opportunity_types": ["informal_employment", "self_employment", "gig", "training"],
+  "automation_risk_note": "High informality reduces near-term automation risk. Physical/manual tasks dominate.",
+  "education_levels": {
+    "none": "No formal education",
+    "primary": "Primary School (JSS/Basic)",
+    "secondary": "Secondary School (SHS/WASSCE)",
+    "vocational": "TVET / Vocational Certificate",
+    "tertiary": "University / Polytechnic"
+  },
+  "wittgenstein_projection": {
+    "2025_tertiary_pct": 9.2,
+    "2035_tertiary_pct": 14.1,
+    "trend": "Rising tertiary enrollment — credential inflation incoming"
+  }
+}

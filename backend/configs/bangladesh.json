@@ -1,0 +1,33 @@
+{
+  "country": "Bangladesh",
+  "region": "South Asia",
+  "currency": "BDT",
+  "language": "Bengali",
+  "wage_floor_monthly_usd": 75,
+  "wage_floor_label": "BDT 8,000/month (approx $75 USD)",
+  "internet_penetration_pct": 39,
+  "mobile_penetration_pct": 105,
+  "youth_unemployment_pct": 10.6,
+  "informal_economy_pct": 85,
+  "top_growth_sectors": [
+    "Garment & Textile (RMG)",
+    "ICT & BPO Services",
+    "Agriculture & Fishing",
+    "Construction",
+    "Microenterprise & Trade"
+  ],
+  "opportunity_types": ["formal_employment", "informal_employment", "self_employment", "training"],
+  "automation_risk_note": "RMG sector faces high automation risk post-2027. ICT skills are key hedge.",
+  "education_levels": {
+    "none": "No formal education",
+    "primary": "Primary School (Class 1-5)",
+    "secondary": "Secondary School (SSC)",
+    "vocational": "Technical / Vocational (BTEB)",
+    "tertiary": "University / College (HSC+)"
+  },
+  "wittgenstein_projection": {
+    "2025_tertiary_pct": 7.8,
+    "2035_tertiary_pct": 13.2,
+    "trend": "Rapid tertiary growth — but quality gap with labor market demand remains large"
+  }
+}

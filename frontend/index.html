@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>UNMAPPED — Skills to Opportunity</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0f1117;
+      --surface: #1a1d27;
+      --surface2: #22263a;
+      --border: #2e3248;
+      --text: #e8eaf0;
+      --muted: #8b90a8;
+      --accent: #6c63ff;
+      --accent2: #00d4aa;
+      --red: #ff5c5c;
+      --amber: #ffb347;
+      --green: #4caf7d;
+      --radius: 12px;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    /* ── Header ── */
+    header {
+      padding: 24px 40px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      color: var(--accent2);
+    }
+
+    .logo span { color: var(--muted); font-weight: 400; font-size: 13px; letter-spacing: 1px; margin-left: 12px; }
+
+    .country-switcher {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .country-switcher select {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    /* ── Layout ── */
+    main {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 40px 24px;
+    }
+
+    .hero {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+
+    .hero h1 {
+      font-size: 36px;
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 12px;
+    }
+
+    .hero h1 em {
+      color: var(--accent2);
+      font-style: normal;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 16px;
+      max-width: 520px;
+      margin: 0 auto;
+      line-height: 1.6;
+    }
+
+    /* ── Card ── */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px;
+      margin-bottom: 24px;
+    }
+
+    .card-title {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      color: var(--accent2);
+      text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+
+    /* ── Form ── */
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-group.full { grid-column: 1 / -1; }
+
+    label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    input, select, textarea {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text);
+      font-size: 15px;
+      padding: 12px 14px;
+      font-family: inherit;
+      transition: border-color 0.2s;
+      width: 100%;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    textarea { resize: vertical; min-height: 80px; }
+
+    /* ── Button ── */
+    .btn {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 14px 32px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      width: 100%;
+      margin-top: 24px;
+      transition: opacity 0.2s, transform 0.1s;
+      letter-spacing: 0.5px;
+    }
+
+    .btn:hover { opacity: 0.88; }
+    .btn:active { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    /* ── Results ── */
+    #results { display: none; }
+
+    .section-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    /* Profile card */
+    .profile-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: 24px;
+    }
+
+    .profile-name {
+      font-size: 24px;
+      font-weight: 700;
+    }
+
+    .profile-sub {
+      color: var(--muted);
+      font-size: 14px;
+      margin-top: 4px;
+    }
+
+    .badge {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 12px;
+      color: var(--accent2);
+      font-weight: 600;
+    }
+
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .skill-tag {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 5px 14px;
+      font-size: 13px;
+      color: var(--text);
+    }
+
+    /* Econometric signals */
+    .signals-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .signal-card {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px;
+    }
+
+    .signal-value {
+      font-size: 28px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .signal-label {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .signal-source {
+      font-size: 10px;
+      color: var(--muted);
+      opacity: 0.7;
+    }
+
+    /* Risk bar */
+    .risk-bar-wrap {
+      margin: 20px 0;
+    }
+
+    .risk-bar-track {
+      height: 12px;
+      background: var(--surface2);
+      border-radius: 6px;
+      overflow: hidden;
+      margin: 8px 0;
+    }
+
+    .risk-bar-fill {
+      height: 100%;
+      border-radius: 6px;
+      transition: width 1s ease;
+    }
+
+    .risk-message {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.5;
+      padding: 12px 16px;
+      background: var(--surface2);
+      border-radius: 8px;
+      border-left: 3px solid var(--accent);
+      margin-top: 12px;
+    }
+
+    /* Two-col layout for durable vs at-risk */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    .col-green { border-left: 3px solid var(--green); padding-left: 16px; }
+    .col-red { border-left: 3px solid var(--red); padding-left: 16px; }
+
+    .col-title {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .col-title.g { color: var(--green); }
+    .col-title.r { color: var(--red); }
+
+    .list-item {
+      font-size: 13px;
+      color: var(--text);
+      padding: 4px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    /* Adjacent jobs */
+    .jobs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 14px;
+      margin-top: 16px;
+    }
+
+    .job-card {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px;
+    }
+
+    .job-title { font-size: 15px; font-weight: 600; margin-bottom: 6px; }
+    .job-meta { font-size: 12px; color: var(--muted); line-height: 1.7; }
+    .job-wage { font-size: 18px; font-weight: 700; color: var(--accent2); margin-top: 8px; }
+
+    /* Recommendations */
+    .rec-item {
+      display: flex;
+      gap: 14px;
+      padding: 14px;
+      background: var(--surface2);
+      border-radius: 8px;
+      margin-bottom: 10px;
+      align-items: flex-start;
+    }
+
+    .rec-priority {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: 4px;
+      white-space: nowrap;
+      margin-top: 2px;
+    }
+
+    .rec-priority.high { background: rgba(255,92,92,0.15); color: var(--red); }
+    .rec-priority.medium { background: rgba(255,179,71,0.15); color: var(--amber); }
+    .rec-priority.low { background: rgba(76,175,125,0.15); color: var(--green); }
+
+    .rec-content strong { display: block; font-size: 14px; margin-bottom: 4px; }
+    .rec-content p { font-size: 13px; color: var(--muted); line-height: 1.5; }
+
+    /* Country context bar */
+    .context-bar {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 20px;
+      display: flex;
+      gap: 32px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+
+    .ctx-item { font-size: 13px; }
+    .ctx-item strong { color: var(--accent2); }
+
+    /* Loading */
+    .loading {
+      text-align: center;
+      padding: 40px;
+      color: var(--muted);
+      display: none;
+    }
+
+    .spinner {
+      width: 32px; height: 32px;
+      border: 3px solid var(--border);
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      margin: 0 auto 16px;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* Data sources footer */
+    .sources {
+      font-size: 11px;
+      color: var(--muted);
+      opacity: 0.6;
+      margin-top: 32px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Error */
+    .error-msg {
+      background: rgba(255,92,92,0.1);
+      border: 1px solid var(--red);
+      color: var(--red);
+      border-radius: 8px;
+      padding: 14px 18px;
+      font-size: 14px;
+      display: none;
+      margin-top: 16px;
+    }
+
+    @media (max-width: 600px) {
+      .form-grid { grid-template-columns: 1fr; }
+      .signals-grid { grid-template-columns: 1fr; }
+      .two-col { grid-template-columns: 1fr; }
+      header { flex-direction: column; gap: 16px; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">UNMAPPED <span>skills → opportunity</span></div>
+  <div class="country-switcher">
+    <span>Context:</span>
+    <select id="country-select" onchange="onCountryChange(this.value)">
+      <option value="ghana">🇬🇭 Ghana (Sub-Saharan Africa)</option>
+      <option value="bangladesh">🇧🇩 Bangladesh (South Asia)</option>
+    </select>
+  </div>
+</header>
+
+<main>
+
+  <div class="hero">
+    <h1>Your skills are <em>real</em>.<br>Make them visible.</h1>
+    <p>Enter what you know and what you've done. UNMAPPED maps your real skills to global standards and tells you honestly where you stand in the age of AI.</p>
+  </div>
+
+  <!-- ── INPUT FORM ── -->
+  <div class="card">
+    <div class="card-title">01 — Your Skills Profile</div>
+    <div class="form-grid">
+
+      <div class="form-group">
+        <label>Your Name</label>
+        <input type="text" id="name" placeholder="e.g. Amara" />
+      </div>
+
+      <div class="form-group">
+        <label>Age</label>
+        <input type="text" id="age" placeholder="e.g. 22" />
+      </div>
+
+      <div class="form-group">
+        <label>Highest Education Level</label>
+        <select id="education">
+          <option value="none">No formal education</option>
+          <option value="primary">Primary School</option>
+          <option value="secondary" selected>Secondary School</option>
+          <option value="vocational">Vocational / TVET Certificate</option>
+          <option value="tertiary">University / College</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Languages Spoken</label>
+        <input type="text" id="languages" placeholder="e.g. English, Twi, French" />
+      </div>
+
+      <div class="form-group full">
+        <label>Work Experience (what have you done?)</label>
+        <textarea id="experience" placeholder="e.g. I've been repairing mobile phones and electronics since I was 17. I run my own small shop and have about 5 regular customers..."></textarea>
+      </div>
+
+      <div class="form-group full">
+        <label>Skills (what can you do?)</label>
+        <textarea id="skills" placeholder="e.g. I can diagnose phone hardware problems, replace screens and batteries, do basic coding from YouTube tutorials, speak 3 languages..."></textarea>
+      </div>
+
+    </div>
+
+    <div class="error-msg" id="error-msg">Something went wrong. Make sure the backend is running at localhost:8000.</div>
+
+    <button class="btn" id="submit-btn" onclick="submitForm()">
+      Generate My Skills Profile + Risk Assessment →
+    </button>
+  </div>
+
+  <!-- ── LOADING ── -->
+  <div class="loading" id="loading">
+    <div class="spinner"></div>
+    <p>Mapping your skills to global standards...</p>
+  </div>
+
+  <!-- ── RESULTS ── -->
+  <div id="results">
+
+    <!-- Country context bar -->
+    <div class="context-bar" id="context-bar"></div>
+
+    <!-- Profile -->
+    <div class="card">
+      <div class="card-title">Skills Profile — ISCO-08 / ESCO Aligned</div>
+      <div class="profile-header">
+        <div>
+          <div class="profile-name" id="r-name"></div>
+          <div class="profile-sub" id="r-sub"></div>
+        </div>
+        <div class="badge" id="r-isco"></div>
+      </div>
+      <div class="section-label">Portable Skills (ESCO-mapped)</div>
+      <div class="skill-tags" id="r-skills"></div>
+      <div style="margin-top:20px">
+        <div class="section-label">Languages</div>
+        <div class="skill-tags" id="r-langs"></div>
+      </div>
+      <div style="margin-top:20px; padding:14px; background:var(--surface2); border-radius:8px; font-size:13px; color:var(--muted); line-height:1.6;">
+        <strong style="color:var(--text)">About this profile:</strong> This profile is portable across borders and sectors. It is mapped to ISCO-08 international occupational standards and ESCO skill taxonomy. You own it.
+      </div>
+    </div>
+
+    <!-- Econometric Signals -->
+    <div class="card">
+      <div class="card-title">02 — Econometric Signals (Real Data)</div>
+      <div class="signals-grid" id="signals-grid"></div>
+      <div style="font-size:11px; color:var(--muted); opacity:0.7; margin-top:8px;" id="signals-sources"></div>
+    </div>
+
+    <!-- Risk Assessment -->
+    <div class="card">
+      <div class="card-title">AI Displacement Risk — Calibrated for Your Context</div>
+
+      <div class="risk-bar-wrap">
+        <div style="display:flex; justify-content:space-between; font-size:13px; margin-bottom:4px;">
+          <span>Automation Exposure</span>
+          <span id="r-risk-pct" style="font-weight:700;"></span>
+        </div>
+        <div class="risk-bar-track">
+          <div class="risk-bar-fill" id="r-risk-bar" style="width:0%"></div>
+        </div>
+        <div style="display:flex; justify-content:space-between; font-size:11px; color:var(--muted);">
+          <span>Low risk</span>
+          <span>Very high risk</span>
+        </div>
+      </div>
+
+      <div class="risk-message" id="r-risk-msg"></div>
+
+      <div class="two-col" style="margin-top:24px">
+        <div class="col-green">
+          <div class="col-title g">Durable Skills (resist automation)</div>
+          <div id="r-durable"></div>
+        </div>
+        <div class="col-red">
+          <div class="col-title r">At-Risk Tasks (face automation)</div>
+          <div id="r-atrisk"></div>
+        </div>
+      </div>
+
+      <div style="margin-top:20px; font-size:12px; color:var(--muted); padding:10px 14px; background:var(--surface2); border-radius:8px;" id="r-lmic-note"></div>
+    </div>
+
+    <!-- Adjacent Opportunities -->
+    <div class="card">
+      <div class="card-title">Realistic Adjacent Opportunities</div>
+      <p style="font-size:13px; color:var(--muted); margin-bottom:16px;">Based on your skills profile — these are reachable, not aspirational.</p>
+      <div class="jobs-grid" id="r-jobs"></div>
+    </div>
+
+    <!-- Recommendations -->
+    <div class="card">
+      <div class="card-title">Resilience Recommendations</div>
+      <div id="r-recs"></div>
+    </div>
+
+    <!-- Wittgenstein projection -->
+    <div class="card">
+      <div class="card-title">Education Landscape Projection (Wittgenstein Centre 2025–2035)</div>
+      <div id="r-witt"></div>
+    </div>
+
+    <!-- Data sources -->
+    <div class="sources" id="r-sources"></div>
+
+  </div><!-- /results -->
+
+</main>
+
+<script>
+  const API = 'http://localhost:8000';
+  let currentCountry = 'ghana';
+  let currentProfile = null;
+
+  function onCountryChange(country) {
+    currentCountry = country;
+    // If results are showing, re-run risk with new country
+    if (currentProfile) {
+      runRisk(currentProfile);
+    }
+  }
+
+  async function submitForm() {
+    const name = document.getElementById('name').value || 'User';
+    const age = document.getElementById('age').value;
+    const education = document.getElementById('education').value;
+    const experience = document.getElementById('experience').value;
+    const skills = document.getElementById('skills').value;
+    const langsRaw = document.getElementById('languages').value;
+    const languages = langsRaw ? langsRaw.split(',').map(s => s.trim()).filter(Boolean) : [];
+
+    if (!experience && !skills) {
+      showError('Please enter your experience or skills to continue.');
+      return;
+    }
+
+    hideError();
+    showLoading(true);
+    document.getElementById('results').style.display = 'none';
+    document.getElementById('submit-btn').disabled = true;
+
+    try {
+      // Step 1: Generate profile (Module 1)
+      const profileRes = await fetch(`${API}/profile`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, age, education, experience, skills, languages, country: currentCountry })
+      });
+
+      if (!profileRes.ok) throw new Error('Profile API failed');
+      const profileData = await profileRes.json();
+      currentProfile = profileData.profile;
+
+      // Step 2: Risk assessment (Module 2)
+      await runRisk(currentProfile);
+
+    } catch (err) {
+      showError('Could not connect to backend. Make sure you ran: uvicorn main:app --reload');
+      showLoading(false);
+      document.getElementById('submit-btn').disabled = false;
+    }
+  }
+
+  async function runRisk(profile) {
+    showLoading(true);
+
+    try {
+      const riskRes = await fetch(`${API}/risk`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ profile, country: currentCountry })
+      });
+
+      if (!riskRes.ok) throw new Error('Risk API failed');
+      const riskData = await riskRes.json();
+
+      renderResults(profile, riskData.assessment);
+
+    } catch (err) {
+      showError('Risk assessment failed. Check backend.');
+    } finally {
+      showLoading(false);
+      document.getElementById('submit-btn').disabled = false;
+    }
+  }
+
+  function renderResults(profile, assessment) {
+    // Country context bar
+    const ctx = profile.country_context || {};
+    document.getElementById('context-bar').innerHTML = `
+      <div class="ctx-item">Country: <strong>${ctx.country || currentCountry}</strong></div>
+      <div class="ctx-item">Region: <strong>${assessment.econometric_signals?.signal_1?.explanation?.split('for ')[1]?.split(' based')[0] || ''}</strong></div>
+      <div class="ctx-item">Wage Floor: <strong>${ctx.wage_floor || '—'}</strong></div>
+      <div class="ctx-item">Youth Unemployment: <strong>${ctx.youth_unemployment_pct || '—'}%</strong></div>
+    `;
+
+    // Profile section
+    document.getElementById('r-name').textContent = profile.name;
+    document.getElementById('r-sub').textContent =
+      `${profile.occupation_title || 'Worker'} · ${profile.occupation_sector || ''}`;
+    document.getElementById('r-isco').textContent = `ISCO ${profile.isco_code}`;
+
+    const skillTags = document.getElementById('r-skills');
+    skillTags.innerHTML = '';
+    const allSkills = [...(profile.portable_skills || []), ...(profile.esco_skills || [])];
+    [...new Set(allSkills)].forEach(s => {
+      const tag = document.createElement('div');
+      tag.className = 'skill-tag';
+      tag.textContent = s;
+      skillTags.appendChild(tag);
+    });
+
+    const langsEl = document.getElementById('r-langs');
+    langsEl.innerHTML = '';
+    (profile.languages || []).forEach(l => {
+      const tag = document.createElement('div');
+      tag.className = 'skill-tag';
+      tag.textContent = l;
+      langsEl.appendChild(tag);
+    });
+
+    // Econometric signals
+    const sig = assessment.econometric_signals || {};
+    const sigGrid = document.getElementById('signals-grid');
+    sigGrid.innerHTML = '';
+    Object.values(sig).forEach(s => {
+      const color = s.label.includes('Automation') ? 'var(--red)' :
+                    s.label.includes('Wage') ? 'var(--green)' : 'var(--accent2)';
+      sigGrid.innerHTML += `
+        <div class="signal-card">
+          <div class="signal-value" style="color:${color}">${s.value}</div>
+          <div class="signal-label">${s.label}</div>
+          <div style="font-size:12px;color:var(--muted);line-height:1.5;margin-bottom:8px">${s.explanation || ''}</div>
+          <div class="signal-source">Source: ${s.source}</div>
+        </div>`;
+    });
+
+    // Risk bar
+    const pct = Math.round(assessment.automation_probability_calibrated * 100);
+    const color = assessment.risk_color === 'green' ? 'var(--green)' :
+                  assessment.risk_color === 'amber' ? 'var(--amber)' :
+                  assessment.risk_color === 'orange' ? 'var(--amber)' : 'var(--red)';
+
+    document.getElementById('r-risk-pct').textContent = `${pct}% — ${assessment.risk_level}`;
+    document.getElementById('r-risk-pct').style.color = color;
+    document.getElementById('r-risk-bar').style.background = color;
+    setTimeout(() => {
+      document.getElementById('r-risk-bar').style.width = `${pct}%`;
+    }, 100);
+    document.getElementById('r-risk-msg').textContent = assessment.risk_message;
+
+    // Durable vs at-risk
+    const durableEl = document.getElementById('r-durable');
+    durableEl.innerHTML = '';
+    (assessment.durable_skills || []).forEach(s => {
+      durableEl.innerHTML += `<div class="list-item">✓ ${s}</div>`;
+    });
+
+    const atRiskEl = document.getElementById('r-atrisk');
+    atRiskEl.innerHTML = '';
+    (assessment.at_risk_tasks || []).forEach(s => {
+      atRiskEl.innerHTML += `<div class="list-item">⚠ ${s}</div>`;
+    });
+
+    document.getElementById('r-lmic-note').innerHTML =
+      `<strong>LMIC Calibration Note:</strong> ${assessment.lmic_calibration_note}`;
+
+    // Adjacent jobs
+    const jobsEl = document.getElementById('r-jobs');
+    jobsEl.innerHTML = '';
+    (assessment.adjacent_opportunities || []).forEach(j => {
+      jobsEl.innerHTML += `
+        <div class="job-card">
+          <div class="job-title">${j.title}</div>
+          <div class="job-meta">
+            Sector: ${j.sector}<br>
+            Risk: ${j.automation_risk}<br>
+            Outlook: ${j.outlook}
+          </div>
+          <div class="job-wage">~$${j.wage_usd}/mo</div>
+        </div>`;
+    });
+
+    // Recommendations
+    const recsEl = document.getElementById('r-recs');
+    recsEl.innerHTML = '';
+    (assessment.recommendations || []).forEach(r => {
+      const p = r.priority.toLowerCase();
+      recsEl.innerHTML += `
+        <div class="rec-item">
+          <div class="rec-priority ${p}">${r.priority}</div>
+          <div class="rec-content">
+            <strong>${r.action}</strong>
+            <p>${r.detail}</p>
+          </div>
+        </div>`;
+    });
+
+    // Wittgenstein projection
+    const witt = assessment.wittgenstein_outlook || {};
+    document.getElementById('r-witt').innerHTML = `
+      <div style="display:flex;gap:32px;flex-wrap:wrap;margin-bottom:16px">
+        <div>
+          <div style="font-size:28px;font-weight:700;color:var(--accent)">${witt['2025_tertiary_pct'] || '—'}%</div>
+          <div style="font-size:12px;color:var(--muted)">Tertiary enrollment 2025</div>
+        </div>
+        <div style="display:flex;align-items:center;font-size:24px;color:var(--muted)">→</div>
+        <div>
+          <div style="font-size:28px;font-weight:700;color:var(--accent2)">${witt['2035_tertiary_pct'] || '—'}%</div>
+          <div style="font-size:12px;color:var(--muted)">Tertiary enrollment 2035</div>
+        </div>
+      </div>
+      <div style="font-size:14px;color:var(--muted);padding:12px 16px;background:var(--surface2);border-radius:8px;border-left:3px solid var(--accent)">
+        ${witt.trend || ''}
+      </div>
+      <div style="font-size:11px;color:var(--muted);opacity:0.6;margin-top:8px">Source: Wittgenstein Centre for Demography and Global Human Capital, 2025–2035 projections</div>
+    `;
+
+    // Data sources
+    document.getElementById('r-sources').innerHTML =
+      `<strong>Data sources used in this assessment:</strong> ${(assessment.data_sources || []).join(' · ')}`;
+
+    // Show results
+    document.getElementById('results').style.display = 'block';
+    document.getElementById('results').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function showLoading(show) {
+    document.getElementById('loading').style.display = show ? 'block' : 'none';
+  }
+
+  function showError(msg) {
+    const el = document.getElementById('error-msg');
+    el.textContent = msg;
+    el.style.display = 'block';
+  }
+
+  function hideError() {
+    document.getElementById('error-msg').style.display = 'none';
+  }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,112 @@
+{
+  "7421": {
+    "isco_code": "7421",
+    "title": "Electronics & Mobile Device Technician",
+    "isco_group": "Craft and Related Trades Workers",
+    "sector": "Technology & Repair",
+    "avg_monthly_wage_usd": 180,
+    "wage_growth_trend": "Stable +",
+    "employment_outlook": "Growing — mobile penetration drives demand in LMICs",
+    "adjacent_occupations": ["2512", "7422", "1120"],
+    "esco_skills": ["Electronic equipment repair", "Customer service", "Technical troubleshooting", "Mobile device configuration"]
+  },
+  "1120": {
+    "isco_code": "1120",
+    "title": "Small Business Owner / Entrepreneur",
+    "isco_group": "Managers",
+    "sector": "Informal / Self-Employment",
+    "avg_monthly_wage_usd": 220,
+    "wage_growth_trend": "Variable",
+    "employment_outlook": "Self-determined — microenterprise growth in LMICs is strong",
+    "adjacent_occupations": ["3339", "4110", "5220"],
+    "esco_skills": ["Business planning", "Financial management", "Marketing", "Negotiation", "People management"]
+  },
+  "2512": {
+    "isco_code": "2512",
+    "title": "Software Developer",
+    "isco_group": "Professionals",
+    "sector": "ICT",
+    "avg_monthly_wage_usd": 450,
+    "wage_growth_trend": "Strong +",
+    "employment_outlook": "High demand globally and increasingly in LMICs via remote work",
+    "adjacent_occupations": ["2511", "2513", "2519"],
+    "esco_skills": ["Programming", "Software testing", "Problem solving", "Version control", "Databases"]
+  },
+  "5220": {
+    "isco_code": "5220",
+    "title": "Retail Sales Worker",
+    "isco_group": "Service and Sales Workers",
+    "sector": "Trade & Commerce",
+    "avg_monthly_wage_usd": 95,
+    "wage_growth_trend": "Flat",
+    "employment_outlook": "Stable but at high automation risk in formal sector",
+    "adjacent_occupations": ["1120", "4221", "5230"],
+    "esco_skills": ["Sales techniques", "Customer service", "Product knowledge", "Cash handling"]
+  },
+  "6111": {
+    "isco_code": "6111",
+    "title": "Crop & Field Worker",
+    "isco_group": "Skilled Agricultural Workers",
+    "sector": "Agriculture",
+    "avg_monthly_wage_usd": 70,
+    "wage_growth_trend": "Flat",
+    "employment_outlook": "Declining in formal sector — climate and mechanisation pressure",
+    "adjacent_occupations": ["6113", "6121", "1311"],
+    "esco_skills": ["Crop cultivation", "Soil management", "Irrigation", "Pest control"]
+  },
+  "3340": {
+    "isco_code": "3340",
+    "title": "Primary School Teacher",
+    "isco_group": "Technicians and Associate Professionals",
+    "sector": "Education",
+    "avg_monthly_wage_usd": 160,
+    "wage_growth_trend": "Stable",
+    "employment_outlook": "Public sector dependent — varies by country policy",
+    "adjacent_occupations": ["2320", "3330", "5322"],
+    "esco_skills": ["Teaching", "Curriculum delivery", "Child development", "Assessment"]
+  },
+  "7112": {
+    "isco_code": "7112",
+    "title": "Building Construction Worker",
+    "isco_group": "Craft and Related Trades Workers",
+    "sector": "Construction",
+    "avg_monthly_wage_usd": 130,
+    "wage_growth_trend": "Stable +",
+    "employment_outlook": "Urban growth in LMICs sustains strong demand",
+    "adjacent_occupations": ["7111", "7113", "7119"],
+    "esco_skills": ["Masonry", "Carpentry", "Site safety", "Blueprint reading"]
+  },
+  "4110": {
+    "isco_code": "4110",
+    "title": "General Office Clerk",
+    "isco_group": "Clerical Support Workers",
+    "sector": "Administration",
+    "avg_monthly_wage_usd": 110,
+    "wage_growth_trend": "Declining",
+    "employment_outlook": "High automation risk — formal clerical roles declining in most LMICs",
+    "adjacent_occupations": ["4120", "4132", "3312"],
+    "esco_skills": ["Data entry", "Office software", "Filing", "Communication"]
+  },
+  "5321": {
+    "isco_code": "5321",
+    "title": "Health Care Assistant",
+    "isco_group": "Service and Sales Workers",
+    "sector": "Health",
+    "avg_monthly_wage_usd": 150,
+    "wage_growth_trend": "Strong +",
+    "employment_outlook": "Growing — aging populations and health system expansion",
+    "adjacent_occupations": ["5322", "3212", "2221"],
+    "esco_skills": ["Patient care", "First aid", "Hygiene protocols", "Empathy"]
+  },
+  "7511": {
+    "isco_code": "7511",
+    "title": "Food Processing Worker",
+    "isco_group": "Craft and Related Trades Workers",
+    "sector": "Food & Agriculture",
+    "avg_monthly_wage_usd": 85,
+    "wage_growth_trend": "Flat",
+    "employment_outlook": "Stable in informal sector — formal sector automating",
+    "adjacent_occupations": ["6111", "7512", "5220"],
+    "esco_skills": ["Food safety", "Quality inspection", "Manual processing", "Packaging"]
+  }
+}
